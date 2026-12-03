@@ -130,6 +130,9 @@ p, h1, h2 { margin: 0; }
 .admin-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .admin-inbox { display: grid; gap: 36px; }
 .admin-entries { display: grid; align-content: start; }
+.admin-entry-row { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: start; }
+.admin-entry-delete { border: 0; color: #b42318; width: 44px; min-height: 44px; font-size: 22px; margin-top: 8px; }
+.admin-entry-delete:hover { color: #7a1710; }
 .admin-entry { display: grid; gap: 12px; text-align: left; border: 0; border-bottom: 1px solid #ddd; padding: 20px 12px; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
 .admin-entry[aria-pressed="true"] { background: #f3f3f3; box-shadow: inset 2px 0 #111; }
 .admin-entry span:nth-child(2) { color: #666; font-size: 11px; }

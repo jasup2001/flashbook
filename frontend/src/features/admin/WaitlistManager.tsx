@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { loadEntries, saveEntry, type Entry } from './api';
+import { deleteEntry, loadEntries, saveEntry, type Entry } from './api';
 import { useRemote } from './useRemote';
 import { Feedback, LoadState, useAction } from './controls';
 import { SubmissionCatalog } from './SubmissionCatalog';
@@ -10,14 +10,24 @@ export function WaitlistManager() {
   const [filter, setFilter] = useState('all'); const [search, setSearch] = useState('');
   const [selected, setSelected] = useState<string | null>(null);
   const entry = data?.find(e => e.id === selected);
+  const action = useAction();
+  async function remove(entry: Entry) {
+    if (!window.confirm(`delete the submission from ${entry.instagram}? this cannot be undone.`)) return;
+    await action.run(async () => {
+      await deleteEntry(entry.id);
+      if (selected === entry.id) setSelected(null);
+      reload();
+    });
+  }
   return <section aria-label="manage waitlist">
     <div className="admin-toolbar"><label className="admin-inline-label">search<input type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="nickname, email or idea" /></label>
       <label className="admin-inline-label">status<select value={filter} onChange={e => setFilter(e.target.value)}><option value="all">all</option>{statuses.map(s => <option key={s}>{s}</option>)}</select></label>
       <button className="admin-button" onClick={reload}>refresh</button></div>
+    <Feedback error={action.error} notice={action.notice} />
     {error || !data ? <LoadState error={error} reload={reload} /> : <div className="admin-inbox">
-      <div className="admin-entries">{data.filter(e => (filter === 'all' || e.status === filter) && `${e.instagram} ${e.email} ${e.idea}`.toLowerCase().includes(search.toLowerCase())).map(e => <button className="admin-entry" key={e.id} aria-pressed={e.id === selected} onClick={() => setSelected(e.id)}>
+      <div className="admin-entries">{data.filter(e => (filter === 'all' || e.status === filter) && `${e.instagram} ${e.email} ${e.idea}`.toLowerCase().includes(search.toLowerCase())).map(e => <div className="admin-entry-row" key={e.id}><button className="admin-entry" aria-pressed={e.id === selected} onClick={() => setSelected(e.id)}>
         <span>{e.instagram}</span><span>{e.status} · {new Date(e.created_at).toLocaleDateString('en-GB')}</span><span>{e.idea.slice(0, 90)}</span>
-      </button>)}{!data.length && <p className="admin-hint">no submissions yet.</p>}</div>
+      </button><button type="button" className="admin-entry-delete" aria-label={`delete submission from ${e.instagram}`} disabled={action.busy} onClick={() => void remove(e)}>×</button></div>)}{!data.length && <p className="admin-hint">no submissions yet.</p>}</div>
       {entry ? <EntryDetail key={entry.id} entry={entry} onSaved={reload} /> : <p className="admin-hint">select a submission.</p>}
     </div>}
   </section>;

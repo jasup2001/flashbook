@@ -77,6 +77,10 @@ export async function loadEntries() {
 export async function saveEntry(id: string, status: string, notes: string) {
   const { error } = await db().from('waitlist_entries').update({ status, notes }).eq('id', id); check(error);
 }
+export async function deleteEntry(id: string) {
+  const { error } = await db().from('waitlist_entries').delete().eq('id', id).select('id').single();
+  check(error);
+}
 export async function savePost(id: string | null, caption: string, slides: { asset_id: string; id?: string }[], position: number) {
   // The RPC saves the caption and slide order together, so a failed request cannot empty a live carousel.
   const { data, error } = await db().rpc('save_tattoo_post', {
