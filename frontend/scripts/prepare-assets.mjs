@@ -56,6 +56,9 @@ for (const [index, file] of files.entries()) {
 for (const file of ['logo.png', 'logo2.png', 'favicon.png']) {
   await copyFile(resolve(root, file), resolve(output, file));
 }
+// Self-contained SVG tile keeps the supplied mark intact, with generous equal spacing.
+const patternMark = (await readFile(resolve(root, 'favicon.png'))).toString('base64');
+await writeFile(resolve(output, 'logo-pattern.svg'), `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320"><image x="128" y="128" width="64" height="64" href="data:image/png;base64,${patternMark}"/></svg>\n`);
 await sharp(resolve(root, 'logo2.png'))
   .trim()
   .resize({ width: 320, withoutEnlargement: true })

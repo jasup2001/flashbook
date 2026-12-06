@@ -21,6 +21,7 @@ function RouteEffects() {
 
 export function App() {
   return <>
+    <div className="site-pattern" aria-hidden="true" />
     <RouteEffects />
     <Suspense fallback={<p className="viewer-pending" role="status">loading…</p>}><Routes>
       <Route path="/" element={<Home />} />
