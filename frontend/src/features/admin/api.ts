@@ -61,6 +61,10 @@ export async function deletePost(id: string) {
   const { error } = await db().from('tattoo_posts').delete().eq('id', id).select('id').single();
   check(error);
 }
+export async function deleteDesign(id: string) {
+  const { error } = await db().from('flash_designs').delete().eq('id', id).select('id').single();
+  check(error);
+}
 export async function reorder(target: 'flashbook' | 'tattoos', ids: string[]) {
   const { error } = await db().rpc('reorder_portfolio', { target, ordered_ids: ids }); check(error);
 }

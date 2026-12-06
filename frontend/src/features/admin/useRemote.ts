@@ -17,5 +17,5 @@ export function useRemote<T>(loader: () => Promise<T>, refreshMs?: number) {
     const timer = window.setInterval(reload, refreshMs);
     return () => clearInterval(timer);
   }, [reload, refreshMs]);
-  return { data, error, reload };
+  return { data, error, reload, setData };
 }
