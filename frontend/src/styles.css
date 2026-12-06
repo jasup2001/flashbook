@@ -4,10 +4,10 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 #root { min-height: 100svh; isolation: isolate; }
-.site-pattern { --pattern-step: 240px; position: fixed; inset: calc(-1 * var(--pattern-step)) 0 0; z-index: -1; pointer-events: none; background: url('/media/logo-pattern.svg') repeat; background-size: var(--pattern-step) var(--pattern-step); opacity: .11; animation: pattern-drift 28s linear infinite; }
-@keyframes pattern-drift { to { transform: translateY(var(--pattern-step)); } }
+.site-pattern { --pattern-step: 240px; position: fixed; inset: calc(-1 * var(--pattern-step)) 0 0 calc(-1 * var(--pattern-step)); z-index: -1; pointer-events: none; background: url('/media/logo-pattern.svg') repeat; background-size: var(--pattern-step) var(--pattern-step); opacity: .11; animation: pattern-drift 70s linear infinite; }
+@keyframes pattern-drift { to { transform: translate(var(--pattern-step), var(--pattern-step)); } }
 @media (max-width: 559px) {
-  .site-pattern { --pattern-step: 180px; }
+  .site-pattern { --pattern-step: 132px; }
 }
 @media (prefers-reduced-motion: reduce) { .site-pattern { animation: none; } }
 button, input, textarea, select { font: inherit; }
