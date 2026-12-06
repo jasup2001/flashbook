@@ -9,12 +9,12 @@ function open(path = '/') {
 }
 
 describe('stage 1 portfolio', () => {
-  it('keeps the home page to the original logo and four working navigation links', async () => {
+  it('keeps the home page to the original logo and three working navigation links', async () => {
     open();
     expect(screen.getByRole('img', { name: 'jasup2001' })).toHaveAttribute('src', '/media/logo2.png');
-    expect(screen.getAllByRole('link')).toHaveLength(4);
+    expect(screen.getAllByRole('link')).toHaveLength(3);
     expect(screen.queryByRole('heading')).not.toBeInTheDocument();
-    expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual(['flashbook', 'tattoos', 'waitlist', 'other']);
+    expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual(['flashbook', 'waitlist', 'tattoos']);
     await userEvent.click(screen.getByRole('link', { name: 'flashbook' }));
     expect(await screen.findByRole('region', { name: 'flashbook' })).toBeInTheDocument();
     await screen.findByRole('button', { name: 'open design 01' });
