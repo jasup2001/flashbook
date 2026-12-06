@@ -4,11 +4,10 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 #root { min-height: 100svh; isolation: isolate; }
-.site-pattern { position: fixed; inset: -320px 0 0 -320px; z-index: -1; pointer-events: none; background: url('/media/logo-pattern.svg') repeat; background-size: 320px 320px; opacity: .055; animation: pattern-drift 70s linear infinite; }
-@keyframes pattern-drift { to { transform: translate(320px, 320px); } }
+.site-pattern { --pattern-step: 240px; position: fixed; inset: calc(-1 * var(--pattern-step)) 0 0; z-index: -1; pointer-events: none; background: url('/media/logo-pattern.svg') repeat; background-size: var(--pattern-step) var(--pattern-step); opacity: .11; animation: pattern-drift 28s linear infinite; }
+@keyframes pattern-drift { to { transform: translateY(var(--pattern-step)); } }
 @media (max-width: 559px) {
-  .site-pattern { background-size: 240px 240px; animation-name: pattern-drift-mobile; }
-  @keyframes pattern-drift-mobile { to { transform: translate(240px, 240px); } }
+  .site-pattern { --pattern-step: 180px; }
 }
 @media (prefers-reduced-motion: reduce) { .site-pattern { animation: none; } }
 button, input, textarea, select { font: inherit; }
@@ -26,7 +25,7 @@ p, h1, h2 { margin: 0; }
 .eyebrow { font-size: 11px; letter-spacing: .12em; line-height: 1.5; }
 .home { min-height: 100svh; display: grid; place-items: center; padding: 28px 24px 64px; }
 .home__composition { --logo-reveal-duration: 900ms; width: min(100%, 680px); }
-.home__logo { width: 100%; height: auto; }
+.home__logo { width: 100%; height: auto; mix-blend-mode: multiply; }
 .home__logo--reveal {
   /* Ordered dither masks: the original logo resolves from sparse pixels to full detail. */
   --dither-quarter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M0 0h2v2H0zM4 0h2v2H4zM0 4h2v2H0zM4 4h2v2H4z'/%3E%3C/svg%3E");
@@ -86,7 +85,7 @@ p, h1, h2 { margin: 0; }
 .waitlist-form { width: 100%; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
 .waitlist-intro { font-size: 13px; line-height: 1.8; }
 .waitlist-form label { display: flex; flex-direction: column; gap: 12px; font-size: 12px; letter-spacing: .015em; line-height: 1.6; }
-.waitlist-form input, .waitlist-form textarea { width: 100%; min-height: 44px; padding: 10px 0; border: 0; border-bottom: 1px solid #bbb; color: #111; background: #fff; font-size: 16px; }
+.waitlist-form input, .waitlist-form textarea { width: 100%; min-height: 44px; padding: 10px 0; border: 0; border-bottom: 1px solid #bbb; color: #111; background: transparent; font-size: 16px; }
 .waitlist-form textarea { resize: vertical; min-height: 100px; }
 .waitlist-form input:focus, .waitlist-form textarea:focus { outline: none; border-color: #111; box-shadow: 0 1px 0 #111; }
 ::placeholder { color: #757575; opacity: 1; }

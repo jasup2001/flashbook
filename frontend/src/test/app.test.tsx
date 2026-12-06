@@ -75,6 +75,7 @@ describe('stage 1 portfolio', () => {
     open(path);
     if (path === '/tattoos' || path === '/other') expect(await screen.findByRole('region', { name: title })).toBeInTheDocument();
     else expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument();
+    expect(within(screen.getByRole('navigation', { name: 'main navigation' })).getAllByRole('link').map(link => link.textContent)).toEqual(['flashbook', 'waitlist', 'tattoos']);
   });
 
   it('validates the form as a local preview without claiming a submission', async () => {
